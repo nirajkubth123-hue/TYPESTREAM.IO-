@@ -1,0 +1,19 @@
+{
+  "name": "typestream-io",
+  "version": "7.3.0",
+  "description": "TYPESTREAM.IO - Mega-Platform Typing Game",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "typing",
+    "game",
+    "multiplayer"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@vercel/analytics": "^1.6.1"
+  }
+}
