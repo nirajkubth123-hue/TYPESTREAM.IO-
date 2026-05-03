@@ -1,0 +1,20 @@
+{
+  "name": "typestream-io",
+  "version": "7.3.0",
+  "description": "TypeStream - Mega-Platform Typing Game",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Static HTML project - no build needed'",
+    "dev": "npx http-server -p 8080"
+  },
+  "keywords": [
+    "typing",
+    "game",
+    "speed-insights"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/speed-insights": "^1.1.0"
+  }
+}
