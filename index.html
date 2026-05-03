@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeStream | Mega-Platform Typing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">TYPESTREAM.IO v7.3</div>
+        <div class="header-tools">
+            <button onclick="changeTheme()">Toggle Theme</button>
+            <span id="user-display">👤 Guest_482</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Left Sidebar: Rooms & Modes -->
+        <aside id="sidebar-left">
+            <h3 class="section-title">🌍 Global Rooms</h3>
+            <ul class="room-list">
+                <li class="room-item active" onclick="selectRoom('Global #1', this)">
+                    <strong>Global #1</strong><br>
+                    <small>42 Players • Beginner</small>
+                </li>
+                <li class="room-item" onclick="selectRoom('Neon Blitz', this)">
+                    <strong>Neon Blitz</strong><br>
+                    <small>12 Players • Expert</small>
+                </li>
+                <li class="room-item" onclick="selectRoom('Bot Battle', this)">
+                    <strong>Bot Battle</strong><br>
+                    <small>3 Bots • Practice</small>
+                </li>
+            </ul>
+
+            <h3 class="section-title">🕹️ Game Modes</h3>
+            <div class="room-item">Classic Mode</div>
+            <div class="room-item">Sudden Death</div>
+            <div class="room-item">Speedrun</div>
+        </aside>
+
+        <!-- Center: Game Engine -->
+        <section id="game-container">
+            <div class="game-overlay">
+                <div class="stat-box">
+                    <div class="stat-value" id="score-val">0</div>
+                    <div class="stat-label">Score</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="accuracy-val">100%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="level-val">1</div>
+                    <div class="stat-label">Level</div>
+                </div>
+                <div class="stat-box" style="margin-left: 1rem; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 1rem; flex: 1; text-align: left;">
+                    <div class="stat-value" id="lives-container" style="font-size: 1.1rem; line-height: 1; white-space: nowrap;">SKIPS: ✔✔✔✔✔✔✔✔✔✔</div>
+                    <div class="stat-label">Safety Skips</div>
+                </div>
+            </div>
+            
+            <canvas id="gameCanvas"></canvas>
+
+            <div id="game-controls" style="margin-top: 1rem; display: flex; gap: 1rem;">
+                <button id="start-btn" onclick="startGame()">Start Game</button>
+                <button id="pause-btn" onclick="pauseGame()" style="display: none;">Pause</button>
+                <button id="restart-btn" onclick="restartGame()" style="display: none;">Restart</button>
+            </div>
+        </section>
+
+        <!-- Right Sidebar: Chat & Analytics -->
+        <aside id="sidebar-right">
+            <div class="chat-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">
+                <h3 class="section-title" style="margin-bottom: 0;">💬 Advanced Chat</h3>
+                <button id="chat-toggle" onclick="toggleChat()" style="padding: 2px 10px; font-size: 1rem; background: rgba(34, 211, 238, 0.1); color: var(--primary); border: 1px solid var(--primary); cursor: pointer; border-radius: 4px;">−</button>
+            </div>
+            <div id="chat-content">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message"><span class="message-user">System:</span> Welcome to Global #1!</div>
+                    <div class="message"><span class="message-user">AI_Kenji:</span> Good luck typing! 🤖</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type message..." onkeypress="handleChat(event)">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+
+            <h3 class="section-title" style="margin-top: 2rem;">🏅 Achievements</h3>
+            <div class="badge-container">
+                <div class="badge unlocked" title="First Blood">🔥</div>
+                <div class="badge unlocked" title="Accuracy Master">🎯</div>
+                <div class="badge" title="Level 10">👑</div>
+                <div class="badge" title="Speed Demon">⚡</div>
+            </div>
+
+            <h3 class="section-title" style="margin-top: 2rem;">📊 Live Analytics</h3>
+            <div id="mini-graph" style="height: 100px; background: rgba(0,0,0,0.2); border-radius: 8px; display: flex; align-items: flex-end; padding: 5px; gap: 2px;">
+                <!-- Simulated bars -->
+                <div style="height: 30%; width: 10%; background: var(--primary);"></div>
+                <div style="height: 45%; width: 10%; background: var(--primary);"></div>
+                <div style="height: 60%; width: 10%; background: var(--primary);"></div>
+                <div style="height: 55%; width: 10%; background: var(--primary);"></div>
+                <div style="height: 80%; width: 10%; background: var(--primary);"></div>
+            </div>
+        </aside>
+    </main>
+
+    <div id="notifications"></div>
+
+    <script src="game.js?v=7.3"></script>
+    <script src="app.js?v=7.3"></script>
+</body>
+</html>
